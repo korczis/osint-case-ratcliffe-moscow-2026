@@ -1,38 +1,75 @@
 name: pages
+# main -> render the PDFs, build _site/, run every gate and the browser tests on that build ->
+# deploy exactly that build to GitHub Pages. A pull request runs the same build and tests and
+# deploys nothing. By hand: gh workflow run pages.yml --ref main
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: '3.12' }
+      - uses: actions/setup-node@v5
+        with: { node-version-file: .tool-versions }
+      - name: Node is the version .tool-versions pins
+        run: |
+          want="v$(awk '$1 == "nodejs" {print $2}' .tool-versions)"
+          test "$want" = "$(node --version)" || { echo "node $(node --version) is not $want"; exit 1; }
       - name: Install tools
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq jq libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu-core >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq jq librsvg2-bin libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu-core >/dev/null
           sudo wget -qO /usr/local/bin/yq https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 && sudo chmod +x /usr/local/bin/yq
-          pip install -q weasyprint markdown
+          pip install -q weasyprint markdown coverage
+          command -v yarn >/dev/null || npm install --global yarn@1.22.22
+      # Flowbite, Alpine, Tailwind and Playwright, every one resolved from the public registry;
+      # the unit test refuses a lockfile entry on any other host.
+      - name: Site packages (site/yarn.lock)
+        run: |
+          yarn --cwd site install --frozen-lockfile --non-interactive --registry https://registry.yarnpkg.com
+          yarn --cwd site --silent test:unit
       - name: Render PDFs
         run: scripts/render-pdf.sh
-      - name: Build site
+      # scripts/build-site.sh ends with the link gate (site/kit/links.mjs): a broken link or
+      # fragment, an orphan page, or a page without its canonical, card or JSON-LD fails here.
+      - name: Build site (page generators under coverage)
+        env:
+          PYTHON: python -m coverage run --parallel-mode --source=scripts
         run: scripts/build-site.sh
+      - name: The site names the commit it was built from
+        run: test "$(cat _site/revision.txt)" = "$GITHUB_SHA"
+      - name: Every line of the page generators ran
+        run: python -m coverage combine -q && python -m coverage report --show-missing --fail-under=100
       - name: Check
         run: scripts/check.sh
+      # Every page of the sitemap at 390 and 1280 px in light and dark: axe WCAG 2.2 AA, no
+      # console error, no sideways scroll, the navbar, the theme toggle and the filters; then
+      # the coverage gate: every line of site/src/app.js ran in the browser.
+      - name: Browser tests (Playwright)
+        run: |
+          yarn --cwd site playwright install --with-deps chromium
+          yarn --cwd site --silent test:e2e
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with: { path: _site }
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
