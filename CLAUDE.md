@@ -25,10 +25,22 @@ Skill logic and the analytic rules live in `.claude/skills/update-case/` (`SKILL
 - `case.yaml` — case id, GDELT query, time window, Wayback watch URLs, forbidden terms
 - `scripts/`, `justfile` — tooling; run `just` to list
 - `.github/workflows/pages.yml` — renders PDFs, builds `_site/`, deploys GitHub Pages on push
-- site is fully data-driven: `scripts/gen-index.py` + `scripts/gen-detail-pages.py` generate the
-  landing and one cross-linked page per judgment/hypothesis/indicator/source, with history
-  timelines from the git history of `data.json` — never hand-edit `_site/`; keep IDs stable and
-  append (don't reorder) indicators
+- site is fully data-driven: `scripts/gen-index.py` + `scripts/gen-detail-pages.py` +
+  `scripts/gen-briefs.py` generate the landing, the report, the briefs, a filterable catalogue per
+  kind and one cross-linked page per judgment/hypothesis/indicator/timeline event/source/finding,
+  with history timelines from the git history of `data.json` — never hand-edit `_site/`; keep IDs
+  stable and append (don't reorder) indicators
+- every page shares one shell, `scripts/site_layout.py`: Flowbite Pro marketing navbar, breadcrumb
+  (+ JSON-LD), sitemap footer, Alpine dark-mode toggle; Flowbite 4 semantic tokens only
+  (`text-heading`, `text-body`, `bg-neutral-*`, `border-default`), never raw `gray-*`
+- `site/`: Tailwind v4 + Flowbite 4 stylesheet (`src/site.css`), Alpine entry (`src/app.js`),
+  the vendored site-kit SEO step and link gate (`kit/`, config `site-kit.json`: canonical,
+  OpenGraph cards, JSON-LD, sitemap, robots, llms.txt), Playwright tests (`e2e/`); packages come
+  from the public registry only (`yarn --registry https://registry.yarnpkg.com`; `test/` refuses
+  any other host in `yarn.lock`)
+- `just test`: every sitemap page at 390/1280 px, light/dark, axe WCAG 2.2 AA, no console error,
+  no sideways scroll; every line of `site/src/app.js` must run in the browser and every line of
+  the page generators in the build (CI: `coverage report --fail-under=100`)
 
 ## Analytic rules (short form — full text in `.claude/skills/update-case/references/`)
 
@@ -48,4 +60,5 @@ discovery, scanning) — out of scope regardless of instruction; do not reopen.
 
 ## Tools required
 
-`curl`, `jq`, `yq`, `python3`, `weasyprint`, `just`, `gh` (for `/publish`).
+`curl`, `jq`, `yq`, `python3` (+ `markdown`), `weasyprint`, `just`, `gh` (for `/publish`);
+for the site: Node (`.tool-versions`), `yarn`, `rsvg-convert` (OpenGraph cards).

@@ -7,7 +7,7 @@ allowed-tools: Bash, Read, Grep, Glob
 
 # /publish — render, commit, push, deploy
 
-1. `just pdf && just site && just check` — abort on any failure and show the output.
+1. `just pdf && just site && just check && just test` — abort on any failure and show the output.
 2. `git status --short` — refuse if files under `data/` were modified (raw pulls are
    append-only; new timestamped files are fine).
 3. Stage everything except `scratch/` and `_site/`; commit as

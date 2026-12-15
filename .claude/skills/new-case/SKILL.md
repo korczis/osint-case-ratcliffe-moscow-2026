@@ -11,7 +11,9 @@ Creates a sibling case directory `../<case-id>/` (or the current directory if it
 apart from `.claude/`) with the same layout as this repository, so every case gets the same
 tooling and the same `/update-case` cycle.
 
-1. Copy `justfile`, `scripts/`, `.claude/`, `.gitignore`, `.github/` verbatim.
+1. Copy `justfile`, `scripts/`, `.claude/`, `.gitignore`, `.github/`, `.tool-versions` and `site/`
+   (without `site/node_modules/` and `site/test-results/`) verbatim; set `site`, `name` and
+   `description` in `site/site-kit.json` to the new case's Pages URL and title.
 2. Write `case.yaml` from the arguments (`id`, `title`, `type: osint-intelligence-assessment`,
    `status: in-progress`, `created: <today>`, `classification: open-source-only`, `languages`,
    `gdelt_query`, `window.start/end`, empty `watch_urls`, `forbidden_terms: []`).

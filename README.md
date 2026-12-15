@@ -20,7 +20,8 @@ Everything else is a reusable, brand-neutral OSINT-assessment toolkit:
 | `.claude/skills/publish/` | Render → build site → check → conventional commit → push → confirm Pages deploy |
 | `.claude/skills/new-case/` | Scaffold a fresh case with the same layout |
 | `scripts/`, `justfile` | `just status / gdelt / watch / wayback / section / pdf / site / check` |
-| `.github/workflows/pages.yml` | CI: renders PDFs with WeasyPrint, builds `_site/`, deploys GitHub Pages |
+| `scripts/gen-*.py`, `scripts/site_layout.py`, `site/` | The site: one page per judgment, hypothesis, indicator, event, source and finding, on Flowbite Pro + Alpine, with canonical/OpenGraph/JSON-LD, sitemap, robots and llms.txt; `just site`, `just test` |
+| `.github/workflows/pages.yml` | CI: renders PDFs with WeasyPrint, builds `_site/`, runs the link gate, coverage and the Playwright tests (390/1280 px, light/dark, axe AA), then deploys GitHub Pages; pull requests run everything but the deploy |
 
 ### Quick start
 
@@ -48,6 +49,7 @@ report.md          source of truth        report/brief/brief-{en,cs}.html   shar
 data.json          structured mirror      report/pdf/pdf-{en,cs}.html       PDF templates → report-{en,cs}.pdf
 case.yaml          query/window/watch     data/                             raw pulls, timestamped, append-only
 .claude/           skills, agents, hooks  scripts/ + justfile               tooling
+site/              stylesheet, Alpine, SEO step + link gate, Playwright tests (just site / just test)
 ```
 
 ## Licence

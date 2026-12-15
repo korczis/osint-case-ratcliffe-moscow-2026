@@ -43,10 +43,13 @@
 
 ## Site layer (automatic — do not hand-edit)
 
-`just site` regenerates `_site/` entirely from `data.json` + `report.md` + git history:
-`scripts/gen-index.py` (landing) and `scripts/gen-detail-pages.py` (one page per key
-judgment `kj/`, hypothesis `hy/`, indicator `ind/`, source `src/`, each with a
-history timeline reconstructed from every committed revision of `data.json`).
+`just site` regenerates `_site/` entirely from `data.json` + `report.md` + the briefs + git
+history: `scripts/gen-index.py` (landing, report), `scripts/gen-briefs.py` (the two briefs in the
+site shell, their markup unchanged) and `scripts/gen-detail-pages.py` (a catalogue per kind and
+one page per key judgment `kj/`, hypothesis `hy/`, indicator `ind/`, timeline event `tl/`, source
+`src/` and finding `cl/`, each with a history timeline reconstructed from every committed
+revision of `data.json`), then the stylesheet, the SEO files and the link gate. `just test` runs
+the browser tests on the result.
 Consequences for updates:
 - keep entity `id`s stable (`KJ1`, `H2`); indicator order is the identity for `I<n>` pages —
   append new indicators at the end, never reorder; closing one = set its object form
