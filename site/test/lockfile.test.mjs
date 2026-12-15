@@ -14,7 +14,7 @@ export function foreignResolved(text) {
 }
 
 test('a lockfile entry on a private host is refused', () => {
-  const planted = 'alpinejs@3:\n  resolved "https://mirror.internal:9453/npm/alpinejs/-/a.tgz#00"\n';
+  const planted = 'alpinejs@3:\n  resolved "https://npm-mirror.example.invalid/alpinejs/-/a.tgz#00"\n';
   assert.equal(foreignResolved(planted).length, 1);
   assert.deepEqual(foreignResolved('  resolved "https://registry.yarnpkg.com/a/-/a.tgz#00"\n'), []);
 });
