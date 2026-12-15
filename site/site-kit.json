@@ -1,0 +1,49 @@
+{
+  "site": "https://korczis.github.io/osint-case-ratcliffe-moscow-2026/",
+  "name": "Ratcliffe in Moscow · OSINT case",
+  "description": "Living open-source intelligence assessment of the CIA director's unannounced Moscow visit on 2026-08-25: judgments, hypotheses, indicators, graded sources.",
+  "lang": "en",
+  "locale": "en_US",
+  "types": [
+    {
+      "match": "*/index.html",
+      "type": "CollectionPage"
+    },
+    {
+      "match": "findings.html",
+      "type": "CollectionPage"
+    },
+    {
+      "match": "report.html",
+      "type": "Report"
+    },
+    {
+      "match": "brief/*.html",
+      "type": "Report"
+    },
+    {
+      "match": "kj/*.html",
+      "type": "Claim"
+    },
+    {
+      "match": "hy/*.html",
+      "type": "Claim"
+    },
+    {
+      "match": "cl/*.html",
+      "type": "Claim"
+    },
+    {
+      "match": "tl/*.html",
+      "type": "Event"
+    }
+  ],
+  "og": {
+    "format": "auto",
+    "dir": "og",
+    "accent": "#1d4ed8"
+  },
+  "llms": {
+    "intro": "An open-source intelligence assessment maintained with a reusable Claude Code toolkit. report.md is the source of truth and data.json its structured mirror; every page below is generated from them."
+  }
+}

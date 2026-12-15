@@ -23,11 +23,16 @@ pdf:           # render report/pdf/*.html -> PDF
 check:         # gate: json valid, EN/CS parity, forbidden terms, changelog/section parity
     scripts/check.sh
 
-site:          # build _site/ (index + briefs + PDFs + report) for GitHub Pages
+site:          # build _site/ (pages, stylesheet, SEO files) and run its link gate
     scripts/build-site.sh
 
-serve:         # preview _site/ locally
-    python3 -m http.server -d _site 8080
+test:          # the site's tests: lockfile registry check, then Playwright (390/1280 px, light/dark, axe AA)
+    yarn --cwd site --silent test:unit
+    yarn --cwd site --silent test:e2e
+
+serve:         # preview _site/ as GitHub Pages serves it, under the production path
+    @echo "http://127.0.0.1:4173$(jq -r '.site | sub("^https://[^/]+"; "")' site/site-kit.json)"
+    node site/e2e/serve.mjs
 
 open:          # open case folder in Finder
     open .

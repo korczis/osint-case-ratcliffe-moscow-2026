@@ -17,8 +17,8 @@ if [ -n "$TERMS" ]; then
   hits=0
   while IFS= read -r t; do
     [ -z "$t" ] && continue
-    if grep -rniIq --exclude-dir=.git --exclude-dir=scratch --exclude-dir=_site --exclude-dir=data --exclude=case.yaml --exclude=check.sh -- "$t" .; then
-      bad "forbidden term present: '$t'"; grep -rniI --exclude-dir=.git --exclude-dir=scratch --exclude-dir=_site --exclude-dir=data --exclude=case.yaml --exclude=check.sh -- "$t" . | cut -c1-120 | head -5; hits=1
+    if grep -rniIq --exclude-dir=.git --exclude-dir=scratch --exclude-dir=_site --exclude-dir=data --exclude-dir=node_modules --exclude-dir=test-results --exclude=case.yaml --exclude=check.sh -- "$t" .; then
+      bad "forbidden term present: '$t'"; grep -rniI --exclude-dir=.git --exclude-dir=scratch --exclude-dir=_site --exclude-dir=data --exclude-dir=node_modules --exclude-dir=test-results --exclude=case.yaml --exclude=check.sh -- "$t" . | cut -c1-120 | head -5; hits=1
     fi
   done <<< "$TERMS"
   [ $hits = 0 ] && ok "no forbidden terms"

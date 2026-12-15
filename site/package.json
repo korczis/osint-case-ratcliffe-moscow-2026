@@ -1,0 +1,27 @@
+{
+  "name": "osint-case-site",
+  "version": "0.0.0",
+  "description": "The case's GitHub Pages site: stylesheet, browser scripts, SEO step, link gate and browser tests (scripts/build-site.sh builds it)",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "yarn@1.22.22",
+  "scripts": {
+    "css": "tailwindcss -i src/site.css -o ../_site/assets/site.css --minify",
+    "seo": "node kit/seo.mjs ../_site --config site-kit.json",
+    "gate": "node kit/links.mjs ../_site --config site-kit.json",
+    "test:unit": "node --test test/*.test.mjs",
+    "test:e2e": "playwright test --config e2e/playwright.config.mjs"
+  },
+  "dependencies": {
+    "alpinejs": "3.17.6",
+    "flowbite": "4.0.2"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/cli": "4.3.5",
+    "@tailwindcss/typography": "0.5.20",
+    "tailwindcss": "4.3.5"
+  }
+}

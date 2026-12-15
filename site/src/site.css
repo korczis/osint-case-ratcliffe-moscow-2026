@@ -1,0 +1,546 @@
+/* The stylesheet of the case site: Tailwind CSS v4 + Flowbite 4, compiled by
+ * `yarn --cwd site css` into _site/assets/site.css (scripts/build-site.sh).
+ * Flowbite's v4 semantic tokens (bg-neutral-primary*, text-heading, text-body, border-default*,
+ * rounded-base, bg-brand*, text-fg-*), dark mode on the `dark` class of <html>, a 16 px base on
+ * every screen, [x-cloak] for Alpine, the report's typography and the briefs' layout, all on the
+ * same tokens. */
+
+@import "tailwindcss" source(none);
+
+/* Flowbite v4's semantic design tokens, each with its dark value under .dark */
+@import "flowbite/src/themes/default";
+
+@plugin "flowbite/plugin";
+@plugin "@tailwindcss/typography";
+
+/* The markup Tailwind scans: the page generators, the browser script and Flowbite's own
+   components (the classes its JS toggles) */
+@source "../../scripts/*.py";
+@source "./app.js";
+@source "../node_modules/flowbite";
+
+/* Dark mode follows the `dark` class on <html>, set before the first paint (site_layout.py) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Tailwind v3 grays, whose contrast on the light and dark surfaces is measured (WCAG AA) */
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+}
+
+/* Brand text and subtle text on the dark surfaces keep WCAG AA (blue-400, gray-400) */
+.dark {
+  --color-fg-brand: var(--color-blue-400);
+  --color-body-subtle: var(--color-gray-400);
+}
+
+@layer base {
+  /* Mobile first: a 16 px base that a phone never scales down, and no page wider than its screen */
+  html {
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-default, currentcolor);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Alpine: an element it has not set up yet is hidden, so nothing flashes */
+[x-cloak] {
+  display: none !important;
+}
+
+/* The report and the landing's prose: the typography plugin on Flowbite's tokens */
+.prose {
+  --tw-prose-body: var(--color-body);
+  --tw-prose-headings: var(--color-heading);
+  --tw-prose-lead: var(--color-body);
+  --tw-prose-links: var(--color-fg-brand);
+  --tw-prose-bold: var(--color-heading);
+  --tw-prose-counters: var(--color-body);
+  --tw-prose-bullets: var(--color-body-subtle);
+  --tw-prose-hr: var(--color-default);
+  --tw-prose-quotes: var(--color-heading);
+  --tw-prose-quote-borders: var(--color-default-medium);
+  --tw-prose-captions: var(--color-body);
+  --tw-prose-code: var(--color-heading);
+  --tw-prose-pre-code: var(--color-heading);
+  --tw-prose-pre-bg: var(--color-neutral-secondary-medium);
+  --tw-prose-th-borders: var(--color-default-medium);
+  --tw-prose-td-borders: var(--color-default);
+  --tw-prose-invert-body: var(--color-body);
+  --tw-prose-invert-headings: var(--color-heading);
+  --tw-prose-invert-lead: var(--color-body);
+  --tw-prose-invert-links: var(--color-fg-brand);
+  --tw-prose-invert-bold: var(--color-heading);
+  --tw-prose-invert-counters: var(--color-body);
+  --tw-prose-invert-bullets: var(--color-body-subtle);
+  --tw-prose-invert-hr: var(--color-default);
+  --tw-prose-invert-quotes: var(--color-heading);
+  --tw-prose-invert-quote-borders: var(--color-default-medium);
+  --tw-prose-invert-captions: var(--color-body);
+  --tw-prose-invert-code: var(--color-heading);
+  --tw-prose-invert-pre-code: var(--color-heading);
+  --tw-prose-invert-pre-bg: var(--color-neutral-secondary-medium);
+  --tw-prose-invert-th-borders: var(--color-default-medium);
+  --tw-prose-invert-td-borders: var(--color-default);
+  font-size: 1rem;
+}
+
+.report :where(h2) {
+  border-bottom: 1px solid var(--color-default);
+  padding-bottom: 0.5rem;
+}
+
+.report :where(h1, h2, h3, h4) {
+  scroll-margin-top: 5rem;
+}
+
+.report :where(table) {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.report :where(pre) {
+  overflow-x: auto;
+}
+
+.report :where(a) {
+  overflow-wrap: anywhere;
+}
+
+/* The briefs (report/brief/*.html): their markup as written, laid out on the site's tokens.
+   The variables are the names the briefs' own inline styles use. */
+.brief {
+  --paper-raised: var(--color-neutral-primary-soft);
+  --ink: var(--color-heading);
+  --ink-soft: var(--color-body);
+  --muted: var(--color-body);
+  --line: var(--color-default);
+  --line-strong: var(--color-default-medium);
+  --accent: var(--color-fg-brand);
+  --accent-soft: var(--color-brand-softer);
+  --mono: var(--font-mono);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.brief .masthead {
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.brief .kicker {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.brief .kicker .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+.brief h1 {
+  font-weight: 800;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  margin: 0 0 0.6rem;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+  color: var(--color-heading);
+}
+
+.brief .dek {
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+  max-width: 62ch;
+  margin: 0 0 1.1rem;
+}
+
+.brief .meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.brief .meta-row strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.brief .status-tag {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  background: var(--accent-soft);
+  color: var(--color-fg-brand-strong);
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.brief section,
+.brief > .section {
+  margin: 2.75rem 0;
+}
+
+.brief .section-head {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: 0.9rem;
+  align-items: baseline;
+  margin-bottom: 1.1rem;
+}
+
+.brief .section-num {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.brief h2 {
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin: 0;
+  color: var(--color-heading);
+}
+
+.brief .prose-grid {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+}
+
+.brief .prose-grid > * {
+  grid-column: 2 / 3;
+}
+
+.brief p {
+  margin: 0 0 1rem;
+  max-width: 66ch;
+}
+
+.brief .lede {
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+}
+
+.brief .kj-list,
+.brief .hyp-list,
+.brief .indicator-list,
+.brief .source-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.brief .kj-list {
+  gap: 0.9rem;
+}
+
+.brief .kj-item {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-base);
+  align-items: start;
+}
+
+.brief .kj-id {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.brief .kj-text {
+  margin: 0;
+  color: var(--ink);
+}
+
+.brief code {
+  overflow-wrap: anywhere;
+}
+
+.brief .pill {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.1rem 0.6rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.4rem;
+}
+
+.brief .pill.high {
+  background: var(--color-success-soft);
+  color: var(--color-fg-success-strong);
+}
+
+.brief .pill.medium {
+  background: var(--color-warning-soft);
+  color: var(--color-fg-warning);
+}
+
+.brief .pill.low {
+  background: var(--color-danger-soft);
+  color: var(--color-fg-danger-strong);
+}
+
+.brief .table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-base);
+}
+
+.brief table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.brief th,
+.brief td {
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.brief thead th {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--color-neutral-secondary-medium);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.brief tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.brief td.date,
+.brief td.id-cell {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.brief .hyp-list {
+  gap: 1.1rem;
+}
+
+.brief .hyp {
+  padding-left: 1.1rem;
+  border-left: 3px solid var(--line-strong);
+}
+
+.brief .hyp.lead {
+  border-left-color: var(--color-brand);
+}
+
+.brief .hyp-label {
+  font-weight: 700;
+  font-size: 1.125rem;
+  margin: 0 0 0.25rem;
+  color: var(--ink);
+}
+
+.brief .hyp-label .h-id {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-right: 0.5rem;
+}
+
+.brief .hyp p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.brief .likelihood {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+  display: block;
+}
+
+.brief .verdict {
+  margin-top: 1.2rem;
+  padding: 1rem 1.25rem;
+  background: var(--accent-soft);
+  border-radius: var(--radius-base);
+  color: var(--ink);
+}
+
+.brief .verdict strong {
+  color: var(--color-fg-brand-strong);
+}
+
+.brief .entity-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.brief .entity-group h3 {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  margin: 0 0 0.6rem;
+  font-weight: 700;
+}
+
+.brief .entity {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.brief .entity:last-child {
+  border-bottom: none;
+}
+
+.brief .entity-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.brief .entity-role {
+  color: var(--muted);
+}
+
+.brief .indicator-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 0.7rem;
+}
+
+.brief .indicator-list li {
+  display: flex;
+  gap: 0.7rem;
+  color: var(--ink-soft);
+}
+
+.brief .indicator-list li::before {
+  content: "→";
+  color: var(--accent);
+  flex: none;
+  font-family: var(--mono);
+}
+
+.brief .source-list {
+  gap: 0.25rem;
+}
+
+.brief .source-row {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.25rem 0.8rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.brief .source-outlet {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  padding-top: 0.7rem;
+}
+
+.brief .source-row a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-fg-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.brief .caveat {
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 1.2rem;
+  max-width: 66ch;
+}
+
+.brief .brief-foot {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 3px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .brief .section-head,
+  .brief .prose-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brief .section-num {
+    display: none;
+  }
+
+  .brief .kj-item,
+  .brief .entity-cols,
+  .brief .source-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .brief .source-outlet {
+    padding-top: 0.25rem;
+  }
+}
